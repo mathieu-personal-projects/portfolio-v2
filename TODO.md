@@ -8,6 +8,6 @@
     - [ ] publication de la these 
     - [x] **OU** redirection grp gitlab
 - [ ] Cleanup :
-    - [ ] images
+    - [x] images
     - [x] Claude.md agents.md etc...
 - [*] Francais/Anglais toggle

@@ -1,6 +1,3 @@
-import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
-import { SectionHeader } from "./SectionHeader";
 import { ExternalLink } from "lucide-react";
 import { useTranslation } from "@/lib/i18n";
 
@@ -8,88 +5,90 @@ export function Achievements() {
   const { t } = useTranslation();
 
   return (
-    <section id="achievements" className="py-24 px-6 bg-muted/50">
-      <div className="max-w-5xl mx-auto">
-        <SectionHeader
-          number="04"
-          title={t.achievements.title}
-          subtitle={t.achievements.subtitle}
-        />
+    <div className="min-h-full max-w-3xl mx-auto px-6 py-16">
+      <div className="mb-10">
+        <h2 className="text-[11px] font-semibold uppercase tracking-[0.2em]">{t.achievements.title}</h2>
+        <div className="w-full h-px bg-foreground/15 mt-3 mb-2" />
+        <p className="text-xs text-muted-foreground">{t.achievements.subtitle}</p>
+      </div>
 
-        {/* Thesis / Paper Card with GitLab Link */}
-        <a
-          href="https://gitlab.com/proteus2583324"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="block group"
-        >
-          <Card className="relative group-hover:border-primary/50 group-hover:shadow-md group-hover:-translate-y-0.5 transition-all duration-200 cursor-pointer">
-            <CardHeader className="relative pr-10">
-              <Badge variant="outline" className="w-fit text-primary border-primary/30">
+      <div className="space-y-0">
+        {/* Paper */}
+        <div className="py-7">
+          <div className="flex items-start justify-between gap-4 mb-2">
+            <div>
+              <span className="text-[10px] font-mono uppercase tracking-[0.15em] text-muted-foreground">
                 {t.achievements.paper}
-              </Badge>
-              <ExternalLink className="absolute top-6 right-6 w-4 h-4 text-muted-foreground/70 group-hover:text-primary transition-colors" />
-              <CardTitle className="text-base mt-2">
+              </span>
+              <h3 className="font-semibold text-sm mt-1">
                 Intelligent Monitoring of Micro-Services Prototype
-              </CardTitle>
-              <CardDescription>Anomaly Detection · Dynamic Weight Selection · Log Analysis</CardDescription>
-            </CardHeader>
-            <CardContent>
-              <p className="text-sm text-muted-foreground leading-relaxed">
-                {t.achievements.paperDesc}
+              </h3>
+              <p className="text-xs text-muted-foreground mt-0.5">
+                Anomaly Detection · Dynamic Weight Selection · Log Analysis
               </p>
-            </CardContent>
-          </Card>
-        </a>
+            </div>
+            <a
+              href="https://gitlab.com/proteus2583324"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-muted-foreground hover:text-foreground transition-colors shrink-0 mt-1"
+              aria-label="View paper source"
+            >
+              <ExternalLink className="size-3.5" />
+            </a>
+          </div>
+          <p className="text-sm text-muted-foreground leading-relaxed mt-3">
+            {t.achievements.paperDesc}
+          </p>
+        </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mt-6">
-          {/* Hackathon Card */}
-          <Card className="group hover:border-primary/50 hover:shadow-md hover:-translate-y-0.5 transition-all duration-200">
-            <CardHeader>
-              <div className="flex items-center gap-2">
-                <Badge variant="outline" className="text-primary border-primary/30">
+        {/* Hackathon */}
+        <div className="py-7 border-t border-border">
+          <div className="flex items-start justify-between gap-4 mb-2">
+            <div>
+              <div className="flex items-center gap-3">
+                <span className="text-[10px] font-mono uppercase tracking-[0.15em] text-muted-foreground">
                   {t.achievements.hackathon}
-                </Badge>
+                </span>
                 <span className="text-xs text-muted-foreground font-mono">Sep 2026</span>
               </div>
-              <CardTitle className="text-base mt-2">
+              <h3 className="font-semibold text-sm mt-1">
                 Crédit Agricole Data x AI Hackathon
-              </CardTitle>
-            </CardHeader>
-            <CardContent>
-              <p className="text-sm text-muted-foreground leading-relaxed">
-                {t.achievements.hackathonDesc}
-              </p>
-            </CardContent>
-          </Card>
+              </h3>
+            </div>
+          </div>
+          <p className="text-sm text-muted-foreground leading-relaxed mt-3">
+            {t.achievements.hackathonDesc}
+          </p>
+        </div>
 
-          {/* Jane Street Puzzle Card with GitHub Link */}
-          <a
-            href="https://github.com/mathieu-personal-projects/jane-street-puzzles"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="block group"
-          >
-            <Card className="relative h-full group-hover:border-primary/50 group-hover:shadow-md group-hover:-translate-y-0.5 transition-all duration-200 cursor-pointer flex flex-col justify-between">
-              <CardHeader className="relative pr-10">
-                <div className="flex items-center gap-2">
-                  <Badge variant="outline" className="text-primary border-primary/30">
-                    {t.achievements.puzzle}
-                  </Badge>
-                  <span className="text-xs text-muted-foreground font-mono">Aug 2026</span>
-                </div>
-                <ExternalLink className="absolute top-6 right-6 w-4 h-4 text-muted-foreground/70 group-hover:text-primary transition-colors" />
-                <CardTitle className="text-base mt-2">Jane Street Puzzle</CardTitle>
-              </CardHeader>
-              <CardContent>
-                <p className="text-sm text-muted-foreground leading-relaxed">
-                  {t.achievements.puzzleDesc}
-                </p>
-              </CardContent>
-            </Card>
-          </a>
+        {/* Jane Street Puzzle */}
+        <div className="py-7 border-t border-border">
+          <div className="flex items-start justify-between gap-4 mb-2">
+            <div>
+              <div className="flex items-center gap-3">
+                <span className="text-[10px] font-mono uppercase tracking-[0.15em] text-muted-foreground">
+                  {t.achievements.puzzle}
+                </span>
+                <span className="text-xs text-muted-foreground font-mono">Aug 2026</span>
+              </div>
+              <h3 className="font-semibold text-sm mt-1">Jane Street Puzzle</h3>
+            </div>
+            <a
+              href="https://github.com/mathieu-personal-projects/jane-street-puzzles"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-muted-foreground hover:text-foreground transition-colors shrink-0 mt-1"
+              aria-label="View puzzle source"
+            >
+              <ExternalLink className="size-3.5" />
+            </a>
+          </div>
+          <p className="text-sm text-muted-foreground leading-relaxed mt-3">
+            {t.achievements.puzzleDesc}
+          </p>
         </div>
       </div>
-    </section>
+    </div>
   );
 }

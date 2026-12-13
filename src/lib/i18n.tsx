@@ -8,7 +8,9 @@ const translations = {
       experience: "Experience",
       projects: "Projects",
       education: "Education",
+      achievements: "Achievements",
       skills: "Skills",
+      contact: "Contact",
     },
     hero: {
       status: "Open to opportunities",
@@ -32,7 +34,7 @@ const translations = {
           company: "Crédit Agricole Assurances",
           role: "Data Engineer · Apprentice",
           period: "Sep 2025 – Present",
-          location: "Paris",
+          location: "Paris XV",
           bullets: [
             "Featured new management rules on Java Spring Boot Kafka Streams & ksqlDB Big Data pipelines.",
             "Upgraded an API handling insurance claims from Spring Boot 3 to Spring Boot 4 (Spring Security, K8s, SVC, Composites).",
@@ -177,7 +179,9 @@ const translations = {
       experience: "Expérience",
       projects: "Projets",
       education: "Formation",
+      achievements: "Réalisations",
       skills: "Compétences",
+      contact: "Contact",
     },
     hero: {
       status: "Ouvert aux opportunités",
@@ -201,7 +205,7 @@ const translations = {
           company: "Crédit Agricole Assurances",
           role: "Ingénieur Data · Alternant",
           period: "Sep 2025 – Présent",
-          location: "Paris",
+          location: "Paris XV",
           bullets: [
             "Nouvelles règles de gestion sur des pipelines Big Data Java Spring Boot Kafka Streams & ksqlDB.",
             "Montée de version d'une API de gestion des sinistres de Spring Boot 3 vers Spring Boot 4 (Spring Security, K8s, SVC, Composites).",

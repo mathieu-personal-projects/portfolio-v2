@@ -1,29 +1,47 @@
-import { Header } from "@/components/Header";
-import { Hero } from "@/components/Hero";
+import { LanguageProvider } from "@/lib/i18n";
+import { Router, useRouter } from "@/lib/router";
+import { Nav } from "@/components/Nav";
+import { Home } from "@/components/Home";
 import { Experience } from "@/components/Experience";
 import { Projects } from "@/components/Projects";
 import { Education } from "@/components/Education";
 import { Achievements } from "@/components/Achievements";
 import { Skills } from "@/components/Skills";
-import { Footer } from "@/components/Footer";
-import { LanguageProvider } from "@/lib/i18n";
+import { Contact } from "@/components/Contact";
 import "./index.css";
+
+function Routes() {
+  const { path } = useRouter();
+
+  switch (path) {
+    case "/experience":
+      return <Experience />;
+    case "/projects":
+      return <Projects />;
+    case "/education":
+      return <Education />;
+    case "/achievements":
+      return <Achievements />;
+    case "/skills":
+      return <Skills />;
+    case "/contact":
+      return <Contact />;
+    default:
+      return <Home />;
+  }
+}
 
 export function App() {
   return (
     <LanguageProvider>
-      <div className="min-h-screen">
-        <Header />
-        <main>
-          <Hero />
-          <Experience />
-          <Projects />
-          <Education />
-          <Achievements />
-          <Skills />
-        </main>
-        <Footer />
-      </div>
+      <Router>
+        <div className="h-svh flex flex-col">
+          <Nav />
+          <main className="flex-1 overflow-y-auto">
+            <Routes />
+          </main>
+        </div>
+      </Router>
     </LanguageProvider>
   );
 }
