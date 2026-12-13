@@ -1,7 +1,6 @@
-import { Badge } from "@/components/ui/badge";
-import { SectionHeader } from "./SectionHeader";
 import { ExternalLink } from "lucide-react";
 import { useTranslation } from "@/lib/i18n";
+import { useRouter } from "@/lib/router";
 
 const names = ["Prodigieux Corp.", "Gideon", "Local ML Flow", "Eco-pulse", "Cooloc"];
 const urls = [
@@ -21,71 +20,61 @@ const techStacks = [
 
 export function Projects() {
   const { t } = useTranslation();
+  const { navigate } = useRouter();
 
   return (
-    <section id="projects" className="py-24 px-6 bg-muted/50">
-      <div className="max-w-5xl mx-auto">
-        <SectionHeader number="02" title={t.projects.title} subtitle={t.projects.subtitle} />
-
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-4">
-          <ProjectCard index={0} className="md:col-span-7" featured />
-          <ProjectCard index={1} className="md:col-span-5" />
-          <ProjectCard index={2} className="md:col-span-4" />
-          <ProjectCard index={3} className="md:col-span-4" />
-          <ProjectCard index={4} className="md:col-span-4" />
-        </div>
+    <div className="min-h-full max-w-3xl mx-auto px-6 py-16">
+      <div className="mb-10">
+        <h2 className="text-[11px] font-semibold uppercase tracking-[0.2em]">{t.projects.title}</h2>
+        <div className="w-full h-px bg-foreground/15 mt-3 mb-2" />
+        <p className="text-xs text-muted-foreground">{t.projects.subtitle}</p>
       </div>
-    </section>
-  );
-}
 
-function ProjectCard({
-  index,
-  className = "",
-  featured = false,
-}: {
-  index: number;
-  className?: string;
-  featured?: boolean;
-}) {
-  const { t } = useTranslation();
-  const item = t.projects.items[index]!;
-  const num = String(index + 1).padStart(2, "0");
-  const url = urls[index];
+      <div className="space-y-0">
+        {t.projects.items.map((item, i) => {
+          const url = urls[i];
+          return (
+            <div key={i} className={`py-7 ${i > 0 ? "border-t border-border" : ""}`}>
+              <div className="flex items-start justify-between gap-4 mb-2">
+                <div>
+                  <p className="text-[10px] font-mono uppercase tracking-[0.15em] text-muted-foreground mb-1">
+                    {item.tagline}
+                  </p>
+                  <h3 className="font-semibold text-sm">{names[i]}</h3>
+                </div>
+                {url && (
+                  <a
+                    href={url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-muted-foreground hover:text-foreground transition-colors shrink-0 mt-1"
+                    aria-label={`View ${names[i]} source`}
+                  >
+                    <ExternalLink className="size-3.5" />
+                  </a>
+                )}
+              </div>
 
-  const Wrapper = url ? "a" : "div";
-  const linkProps = url
-    ? { href: url, target: "_blank" as const, rel: "noopener noreferrer" }
-    : {};
+              <p className="text-sm text-muted-foreground leading-relaxed mb-3">
+                {item.description}
+              </p>
 
-  return (
-    <Wrapper
-      {...linkProps}
-      className={`group relative rounded-xl border bg-background p-6 ${featured ? "p-8" : ""} hover:border-primary/40 hover:shadow-lg hover:-translate-y-0.5 transition-all duration-200 flex flex-col overflow-hidden ${url ? "cursor-pointer" : ""} ${className}`}
-    >
-      <span className="absolute -right-1 -top-3 text-[5rem] font-black leading-none text-muted-foreground/[0.06] select-none pointer-events-none">
-        {num}
-      </span>
-
-      <div className="relative flex-1 flex flex-col">
-        <div className="flex items-center justify-between">
-          <p className="text-xs font-mono text-primary tracking-wider uppercase">{item.tagline}</p>
-          {url && (
-            <ExternalLink className="size-3.5 text-muted-foreground/50 group-hover:text-primary transition-colors" />
-          )}
-        </div>
-        <h3 className={`font-bold mt-1.5 ${featured ? "text-xl" : "text-base"}`}>{names[index]}</h3>
-        <p className="text-sm text-muted-foreground mt-3 leading-relaxed flex-1">
-          {item.description}
-        </p>
-        <div className="flex flex-wrap gap-1.5 mt-4 pt-4 border-t border-border/50">
-          {(techStacks[index] ?? []).map((tech) => (
-            <Badge key={tech} variant="secondary" className="font-mono text-xs">
-              {tech}
-            </Badge>
-          ))}
-        </div>
+              <div className="flex flex-wrap gap-1.5">
+                {(techStacks[i] ?? []).map((tech) => (
+                  <a
+                    href="/skills"
+                    key={tech}
+                    className="text-[10px] font-mono border border-border px-2 py-0.5 rounded-full hover:bg-foreground hover:text-background transition-colors"
+                    onClick={(e) => { e.preventDefault(); e.stopPropagation(); navigate("/skills"); }}
+                  >
+                    {tech}
+                  </a>
+                ))}
+              </div>
+            </div>
+          );
+        })}
       </div>
-    </Wrapper>
+    </div>
   );
 }

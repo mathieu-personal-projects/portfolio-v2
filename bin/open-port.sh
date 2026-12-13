@@ -1,0 +1,3 @@
+#!/bin/bash
+
+bun run dev -- --host 0.0.0.0
